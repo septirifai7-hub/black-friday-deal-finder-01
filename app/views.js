@@ -36,6 +36,9 @@ export function dealRows(list) {
 export function statsBar(list) {
   const lows = list.filter((d) => d.verdict === "new-low").length;
   const totalSaved = list.reduce((sum, d) => sum + saved(d), 0);
+  if (list.length === 0) {
+    return `<p class="stats"><strong>0</strong> deals shown &middot; try clearing the search or picking another store.</p>`;
+  }
   const best = list.reduce((top, d) => (percentOff(d) > percentOff(top) ? d : top), list[0]);
   return `<p class="stats"><strong>${list.length}</strong> deal${list.length === 1 ? "" : "s"} shown &middot; <strong>${lows}</strong> new low${lows === 1 ? "" : "s"} &middot; <strong>${usd(totalSaved)}</strong> total savings &middot; biggest cut: <strong>${percentOff(best)}%</strong> off ${escapeHtml(best.title)}</p>`;
 }
